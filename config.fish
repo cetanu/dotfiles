@@ -22,6 +22,8 @@ fish_add_path --global /home/vsyrakis/.wash/bin
 fish_add_path --global /opt/android-studio/bin
 
 export PULUMI_CONFIG_PASSPHRASE_FILE="$HOME/.pulumi/passphrase"
+export AGY_CLI_HIDE_ACCOUNT_INFO=1
+
 if test -e "$HOME/.config/cloudtoken/bashrc_additions"
     source "$HOME/.config/cloudtoken/bashrc_additions"
 end
