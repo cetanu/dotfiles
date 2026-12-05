@@ -18,3 +18,7 @@ group("c", description:"Cargo")
 keybind("ct", "Test", command: "cargo test")
 keybind("cc", "Clippy", command: "cargo clippy")
 keybind("cb", "Build", command: "cargo build")
+
+group("e", description:"Edit shortcuts")
+keybind("ed", "Dotfiles", command: "$EDITOR ~/Documents/dotfiles")
+keybind("ek", "Keymenu Bindings", command: "$EDITOR ~/Documents/dotfiles/config.keymenu")

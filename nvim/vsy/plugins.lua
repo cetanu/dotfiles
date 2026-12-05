@@ -121,7 +121,7 @@ require("lazy").setup({
 		opts_extend = { "sources.default" },
 	},
 
-	-- -- Snippets plugin
+	-- Snippets plugin
 	{
 		"L3MON4D3/LuaSnip",
 		event = "InsertEnter",
@@ -134,7 +134,6 @@ require("lazy").setup({
 		dependencies = { "rafamadriz/friendly-snippets" },
 		config = function()
 			require("luasnip.loaders.from_vscode").lazy_load()
-			require("vsy.snippets")
 		end,
 		build = vim.fn.has("win32") == 0 and "make install_jsregexp" or nil,
 	},
@@ -224,14 +223,6 @@ require("lazy").setup({
 		end,
 	},
 	-- symbol navigation
-	{
-		"stevearc/aerial.nvim",
-		tag = "v4.0.0",
-		event = "VeryLazy",
-		config = function()
-			require("aerial").setup()
-		end,
-	},
 	{ "jubnzv/virtual-types.nvim", event = "LspAttach" },
 
 	-- Theme
@@ -323,14 +314,6 @@ require("lazy").setup({
 			})
 		end,
 	},
-
-	-- AI auto-complete
-	-- {
-	-- 	"supermaven-inc/supermaven-nvim",
-	-- 	config = function()
-	-- 		require("supermaven-nvim").setup({})
-	-- 	end,
-	-- },
 
 	-- My plugins
 	{ "cetanu/taskrunner.nvim" },
@@ -432,21 +415,6 @@ require("lazy").setup({
 		end,
 	},
 
-	-- {
-	-- 	"Bekaboo/dropbar.nvim",
-	-- 	-- optional, but required for fuzzy finder support
-	-- 	dependencies = {
-	-- 		"nvim-telescope/telescope-fzf-native.nvim",
-	-- 		build = "make",
-	-- 	},
-	-- 	config = function()
-	-- 		local dropbar_api = require("dropbar.api")
-	-- 		vim.keymap.set("n", "<Leader>;", dropbar_api.pick, { desc = "Pick symbols in winbar" })
-	-- 		vim.keymap.set("n", "[;", dropbar_api.goto_context_start, { desc = "Go to start of current context" })
-	-- 		vim.keymap.set("n", "];", dropbar_api.select_next_context, { desc = "Select next context" })
-	-- 	end,
-	-- },
-
 	{
 		"laytan/cloak.nvim",
 		config = function()
@@ -492,5 +460,3 @@ require("lazy").setup({
 		lazy = false,
 	},
 })
-
-vim.cmd("colorscheme edge")

@@ -79,8 +79,17 @@ uv = "latest"
 "npm:neovim" = "latest"
 
 [tasks.bootstrap]
-description = "Set up Fish, Neovim, and Python packages used by Neovim and Salt"
+description = "Set up Fish, Rex, Neovim, and Python packages used by Neovim and Salt"
 run = [
+  """
+  set -e
+  if [ "$(uname -s)" = Linux ] && ! command -v rex >/dev/null 2>&1; then
+    installer="$(mktemp)"
+    trap 'rm -f "$installer"' EXIT
+    curl -fsSL https://pkgs.superlogical.com/rex/install.sh -o "$installer"
+    sh "$installer"
+  fi
+  """,
   """
   if [ "$(uname -s)" = Darwin ]; then
     fish_path="$(brew --prefix)/bin/fish"
@@ -90,8 +99,11 @@ run = [
     fi
   fi
   """,
-  "bob use stable",
-  "python3.14 -m pip install --user pynvim salt-lsp",
+  """
+  if ! bob list 2>/dev/null | grep -q Used; then
+    bob use stable
+  fi
+  """
 ]
 
 [tasks."test:bootstrap"]
@@ -107,6 +119,7 @@ run = "docker build --platform linux/amd64 --file test/popos/Dockerfile --tag do
 "~/.config/keymenu/config.keymenu" = { source = "config.keymenu", mode = "symlink" }
 "~/.gemini/antigravity-cli/settings.json" = { source = "antigravity.json", mode = "symlink" }
 "~/.codex/rules/default.rules" = { source = "codex.rules", mode = "symlink" }
+"~/AGENTS.md" = { source = "AGENTS.md", mode = "symlink" }
 
 [bootstrap.mise_shell_activate]
 bash = true

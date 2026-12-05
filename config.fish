@@ -35,9 +35,10 @@ function ghostty-font -a size
     pkill -SIGUSR2 -u (id -u) ghostty 2>/dev/null; or true
 end
 alias stream="ghostty-font 22"
-alias unstream="ghostty-font 16"
+alias unstream="ghostty-font 11"
 
 mise activate fish | source
 keymenu shell fish | source
 
 set -Ux EDITOR "nvim"
+set -gx FONTCONFIG_FILE /etc/fonts/fonts.conf
