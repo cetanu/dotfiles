@@ -51,3 +51,5 @@ vim.g.indent_blankline_show_trailing_blankline_indent = false
 
 -- Disable ocaml from hijacking keymaps
 vim.g.no_ocaml_maps = true
+
+vim.cmd.colorscheme("magus")
