@@ -1,14 +1,16 @@
 local parsers = {
 	"javascript", "typescript", "python", "lua", "rust", "go", "ocaml",
-	"elixir", "heex", "eex", "surface", "markdown", "markdown_inline",
+	"elixir", "heex", "eex", "surface", "html", "markdown", "markdown_inline",
 	"vim", "vimdoc", "regex", "bash",
 }
 
 local has_legacy, legacy = pcall(require, "nvim-treesitter.configs")
 if has_legacy then
 	-- Prefer the compatibility branch's parsers and queries over files left
-	-- in site/ by the newer nvim-treesitter installer.
+	-- in site/ by the newer nvim-treesitter installer, while still letting
+	-- user queries in ~/.config/nvim/queries override plugin defaults.
 	vim.opt.runtimepath:prepend(vim.fn.stdpath("data") .. "/lazy/nvim-treesitter")
+	vim.opt.runtimepath:prepend(vim.fn.stdpath("config"))
 	legacy.setup({
 		ensure_installed = parsers,
 		highlight = { enable = true },
