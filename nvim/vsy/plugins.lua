@@ -335,6 +335,10 @@ require("lazy").setup({
 			require("github-lens").setup()
 		end,
 	},
+	{ -- vim grammar for keymenu config
+		"cetanu/keymenu-shell",
+		ft = "keymenu",
+	},
 
 	{
 		"jinh0/eyeliner.nvim",
