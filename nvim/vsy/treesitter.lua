@@ -1,6 +1,6 @@
 local parsers = {
 	"javascript", "typescript", "python", "lua", "rust", "go", "ocaml",
-	"elixir", "heex", "eex", "surface", "html", "markdown", "markdown_inline",
+	"elixir", "heex", "eex", "surface", "markdown", "markdown_inline",
 	"vim", "vimdoc", "regex", "bash",
 }
 

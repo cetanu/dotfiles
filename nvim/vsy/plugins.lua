@@ -201,7 +201,7 @@ require("lazy").setup({
 	-- LSP diagnostics
 	{
 		"folke/trouble.nvim",
-		tag = "v3.7.1",
+		commit = "bd67efe408d4816e25e8491cc5ad4088e708a69a",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
 			require("trouble").setup({
@@ -226,6 +226,11 @@ require("lazy").setup({
 	{ "jubnzv/virtual-types.nvim", event = "LspAttach" },
 
 	-- Theme
+	{
+		"cetanu/magus-theme",
+		lazy = false,
+		priority = 1000,
+	},
 	{
 		"rebelot/kanagawa.nvim",
 		lazy = false,

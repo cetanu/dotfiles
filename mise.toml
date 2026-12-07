@@ -103,6 +103,11 @@ run = [
   if ! bob list 2>/dev/null | grep -q Used; then
     bob use stable
   fi
+  """,
+  """
+  set -e
+  mkdir -p "$HOME/.config/ghostty/themes"
+  curl -fsSL https://raw.githubusercontent.com/cetanu/magus-theme/master/ghostty/Magus -o "$HOME/.config/ghostty/themes/Magus"
   """
 ]
 
@@ -113,12 +118,10 @@ run = "docker build --platform linux/amd64 --file test/popos/Dockerfile --tag do
 [dotfiles]
 "~/.config/nvim/init.lua" = { source = "nvim/init.lua", mode = "symlink" }
 "~/.config/nvim/lua/vsy" = { source = "nvim/vsy", mode = "symlink-each" }
-"~/.config/nvim/colors" = { source = "nvim/colors", mode = "symlink-each" }
 "~/.config/nvim/queries/rust" = { source = "nvim/queries/rust", mode = "symlink-each" }
 "~/.gitconfig" = { source = "gitconfig", mode = "symlink" }
 "~/.config/fish/config.fish" = { source = "config.fish", mode = "symlink" }
 "~/.config/ghostty/config" = { source = "ghostty.config", mode = "symlink" }
-"~/.config/ghostty/themes" = { source = "ghostty/themes", mode = "symlink-each" }
 "~/.config/keymenu/config.keymenu" = { source = "config.keymenu", mode = "symlink" }
 "~/.gemini/antigravity-cli/settings.json" = { source = "antigravity.json", mode = "symlink" }
 "~/.codex/rules/default.rules" = { source = "codex.rules", mode = "symlink" }
