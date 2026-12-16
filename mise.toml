@@ -1,5 +1,5 @@
 [env]
-_.path = ["/opt/homebrew/bin", "/usr/local/bin", "/home/linuxbrew/.linuxbrew/bin"]
+_.path = ["~/.local/share/bob/nvim-bin", "/opt/homebrew/bin", "/usr/local/bin", "/home/linuxbrew/.linuxbrew/bin"]
 
 [bootstrap.hooks.pre-packages]
 description = "Install Homebrew if needed"
