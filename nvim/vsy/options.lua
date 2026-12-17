@@ -52,4 +52,14 @@ vim.g.indent_blankline_show_trailing_blankline_indent = false
 -- Disable ocaml from hijacking keymaps
 vim.g.no_ocaml_maps = true
 
+-- Inline diagnostics
+vim.diagnostic.config({
+	virtual_text = {
+		prefix = "●",
+		spacing = 2,
+	},
+	severity_sort = true,
+	float = { border = "rounded" },
+})
+
 vim.cmd.colorscheme("magus")
