@@ -181,6 +181,7 @@ require("lazy").setup({
 			"heex",
 			"surface",
 			"python",
+			"wat",
 		},
 		config = function()
 			require("vsy.lsp")

@@ -16,6 +16,15 @@ vim.lsp.config["ocamllsp"] = {
 	settings = {},
 }
 
+vim.lsp.config("wasm_language_tools", {
+	root_dir = function(bufnr, on_dir)
+		-- Neovim also uses the wat filetype for spec test scripts.
+		if not vim.endswith(vim.api.nvim_buf_get_name(bufnr), ".wast") then
+			on_dir(vim.fs.root(bufnr, ".git"))
+		end
+	end,
+})
+
 local servers = {
 	"clangd",
 	"ts_ls",
@@ -31,6 +40,7 @@ local servers = {
 	-- "ty",
 	-- "ruff",
 	"basedpyright",
+	"wasm_language_tools",
 }
 
 local servers_by_filetype = {}

@@ -62,6 +62,8 @@ uv = "latest"
 "cargo:git-interactive-rebase-tool" = "latest"
 "cargo:diskonaut" = "latest"
 "cargo:envio" = "latest"
+"cargo:wat_server" = { version = "latest", depends = "rust" }
+wasm-tools = "latest"
 
 # Python command-line tools
 "pipx:pipx" = "latest"

@@ -1,7 +1,7 @@
 local parsers = {
 	"javascript", "typescript", "python", "lua", "rust", "go", "ocaml",
 	"elixir", "heex", "eex", "surface", "markdown", "markdown_inline",
-	"vim", "vimdoc", "regex", "bash",
+	"vim", "vimdoc", "regex", "bash", "wit",
 }
 
 local has_legacy, legacy = pcall(require, "nvim-treesitter.configs")
